@@ -1,0 +1,41 @@
+Clear the page:
+
+- Mission [move to separate Mission page]
+- Team [move to separate The Team page]
+- Media [move to ethereum.org]
+- Job Offers [move to separate Jobs page]
+- Contact [move to separate Contact Us page]
+
+(This is all company info and should be gray on gray in a bottom margin as in qt.io.)
+
+Front page should be product orientated. Separated into segments.
+
+### What is It?
+
+**Ethereum is a platform for allowing people to interact always with 100% safety and security.**
+
+Ethereum uses a form of machine code to specify the rules of how people can interact. To guarantee fairness across jurisdictions & uses and to secure against attackers, the entire system is fully decentralised.
+
+With Ethereum, we can make many organisations and services far more efficient and fair, but we can also devise new ways of interacting with each other that would not be possible otherwise.
+
+Ethereum works great with HTML and Javascript. By learning a simple Javascript-based API, you can interact with the Ethereum platform seamlessly. Ethereum's inbuilt language, Solidity, helps you create secure, transparent, auditable back-ends for your decentralised apps without a server in sight.
+
+```
+contract Currency {
+  event Transfer(address indexed from, address indexed to, uint value);
+  function Currency() { balance[msg.sender] = 1000000000; }
+  function transfer(address to, uint value) {
+    if (balance[msg.sender] < value) return;
+    balance[msg.sender] -= value;
+    balance[to] += value;
+    Transfer(msg.sender, to, value);
+  }
+  mapping (address => uint) balance;
+}
+```
+
+### Get Going
+
+*A three-way box (Mac, Windows, Linux) specifying exactly how to get Mix and AZ on PoC-8 up and running. Make this as simple & easy as possible. No failures.*
+
+### 
