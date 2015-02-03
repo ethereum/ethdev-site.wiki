@@ -26,7 +26,7 @@ Here's a currency:
 
 ```
 contract Currency is owned, mortal {
-  event Transfer(address indexed from, address indexed to, uint value);
+  event Transferred(address indexed from, address indexed to, uint value);
   function Currency() { balance[owner] = 1000000000; }
   function transfer(address to, uint value) {
     if (balance[msg.sender] < value) return;
@@ -38,9 +38,21 @@ contract Currency is owned, mortal {
 }
 ```
 
+Here's a front-end for it.
+
+```
+<span id="mybalance"></span>
+<script>
+var theCurrency = DEPLOYED_CONTRACT;
+function update() { document.getElementById('mybalance') = accounts.map(function(a){return theCurrency.balance(a)}).reduce(function(a,b){return a.plus(b);}); }
+theCurrency.Transferred({to: web3.eth.accounts}).happened(update);
+```
+
 ### Tools for Decentralised Development
 
 We provide two main tools; our flagship Integrated Development Environment, **Mix** and our power-user Ethereum client, **AlethZero**.
+
+TODO: 5 images of Mix from startup to having a contract going with a front-end.
 
 ### Get Going
 
