@@ -20,10 +20,14 @@ With Ethereum, we can make many organisations and services far more efficient an
 
 Ethereum works great with HTML and Javascript. By learning a simple Javascript-based API, you can interact with the Ethereum platform seamlessly. Ethereum's inbuilt language, Solidity, helps you create secure, transparent, auditable back-ends for your decentralised apps without a server in sight.
 
+### Money Shot
+
+Here's a currency:
+
 ```
-contract Currency {
+contract Currency is owned, mortal {
   event Transfer(address indexed from, address indexed to, uint value);
-  function Currency() { balance[msg.sender] = 1000000000; }
+  function Currency() { balance[owner] = 1000000000; }
   function transfer(address to, uint value) {
     if (balance[msg.sender] < value) return;
     balance[msg.sender] -= value;
@@ -34,8 +38,10 @@ contract Currency {
 }
 ```
 
+### Tools for Decentralised Development
+
+We provide two main tools; our flagship Integrated Development Environment, **Mix** and our power-user Ethereum client, **AlethZero**.
+
 ### Get Going
 
 *A three-way box (Mac, Windows, Linux) specifying exactly how to get Mix and AZ on PoC-8 up and running. Make this as simple & easy as possible. No failures.*
-
-### 
