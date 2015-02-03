@@ -43,9 +43,14 @@ Here's a front-end for it.
 ```
 <span id="mybalance"></span>
 <script>
-var theCurrency = DEPLOYED_CONTRACT;
-function update() { document.getElementById('mybalance') = accounts.map(function(a){return theCurrency.balance(a)}).reduce(function(a,b){return a.plus(b);}); }
-theCurrency.Transferred({to: web3.eth.accounts}).happened(update);
+  var theCurrency = DEPLOYED_CONTRACT;
+  function update() {
+    document.getElementById('mybalance') =
+      accounts.map(function(a){return theCurrency.balance(a)}).
+               reduce(function(a,b){return a.plus(b);});
+  }
+  theCurrency.Transferred({to: web3.eth.accounts}).happened(update);
+</script>
 ```
 
 ### Tools for Decentralised Development
